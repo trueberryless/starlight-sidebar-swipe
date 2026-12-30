@@ -33,6 +33,8 @@ export function initSwipeNavigation(
   document.addEventListener(
     "touchstart",
     (event: TouchEvent) => {
+      if (event.touches.length > 1) return endSwipe(event);
+
       const touch = event.touches[0];
       if (!isSwipeEnabled() || !touch) return;
 
