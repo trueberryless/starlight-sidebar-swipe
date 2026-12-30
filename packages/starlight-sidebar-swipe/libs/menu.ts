@@ -13,6 +13,10 @@ export function isDesktopViewport(): boolean {
   return getDesktopMediaQuery().matches;
 }
 
+export function getInlineDirection(element: HTMLElement): 1 | -1 {
+  return getComputedStyle(element).direction === "rtl" ? -1 : 1;
+}
+
 export function slideMainFrame(
   element: HTMLElement,
   expanded: boolean,
@@ -21,7 +25,9 @@ export function slideMainFrame(
   const slideDuration = prefersReducedMotion() ? 0 : duration;
 
   element.style.transition = `transform ${slideDuration}ms ${SLIDE_EASING}`;
-  element.style.transform = expanded ? "translateX(100vw)" : "translateX(0)";
+  element.style.transform = expanded
+    ? `translateX(${getInlineDirection(element) * 100}vw)`
+    : "translateX(0)";
 }
 
 export function moveMainFrame(element: HTMLElement, translateX: number) {
