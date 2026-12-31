@@ -1,5 +1,13 @@
 # starlight-sidebar-swipe
 
+## 0.4.2
+
+### Patch Changes
+
+- [#96](https://github.com/trueberryless/starlight-sidebar-swipe/pull/96) [`5a4d8f7`](https://github.com/trueberryless/starlight-sidebar-swipe/commit/5a4d8f7cac6b89303468ab5eb1bebc9332ff4402) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes an issue where swiping the sidebar could block pinch-to-zoom.
+
+- [#96](https://github.com/trueberryless/starlight-sidebar-swipe/pull/96) [`5a4d8f7`](https://github.com/trueberryless/starlight-sidebar-swipe/commit/5a4d8f7cac6b89303468ab5eb1bebc9332ff4402) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes the sidebar menu sliding and swiping in the wrong direction in right-to-left languages.
+
 ## 0.4.1
 
 ### Patch Changes
