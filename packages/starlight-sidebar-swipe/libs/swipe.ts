@@ -1,5 +1,6 @@
 import {
   SLIDE_EASING_INITIAL_SLOPE,
+  getInlineDirection,
   getMainFrameTranslateX,
   isDesktopViewport,
   moveMainFrame,
@@ -21,6 +22,7 @@ export function initSwipeNavigation(
   let startY = 0;
   let startTranslateX = 0;
   let translateX = 0;
+  let direction: 1 | -1 = 1;
   let samples: SwipeSample[] = [];
   let touchTarget: EventTarget | null = null;
   let animationFrame: number | undefined;
@@ -33,6 +35,8 @@ export function initSwipeNavigation(
   document.addEventListener(
     "touchstart",
     (event: TouchEvent) => {
+      if (event.touches.length > 1) return endSwipe(event);
+
       const touch = event.touches[0];
       if (!isSwipeEnabled() || !touch) return;
 
@@ -40,6 +44,7 @@ export function initSwipeNavigation(
       startX = touch.clientX;
       startY = touch.clientY;
       startTranslateX = getMainFrameTranslateX(element);
+      direction = getInlineDirection(element);
       translateX = startTranslateX;
       samples = [{ time: event.timeStamp, x: touch.clientX }];
       touchTarget = event.target;
@@ -68,7 +73,9 @@ export function initSwipeNavigation(
         time: event.timeStamp,
         x: touch.clientX,
       });
-      translateX = clampTranslateX(startTranslateX + dx, getSidebarWidth());
+      translateX =
+        direction *
+        clampTranslateX(direction * (startTranslateX + dx), getSidebarWidth());
       animationFrame ??= requestAnimationFrame(renderSwipe);
     },
     { passive: false }
@@ -80,9 +87,10 @@ export function initSwipeNavigation(
       renderSwipe();
 
       const sidebarWidth = getSidebarWidth();
-      const velocity = getSwipeVelocity(samples, event.timeStamp);
-      const expanded = isSwipeExpanding(translateX, sidebarWidth, velocity);
-      const distance = Math.abs((expanded ? sidebarWidth : 0) - translateX);
+      const offset = direction * translateX;
+      const velocity = direction * getSwipeVelocity(samples, event.timeStamp);
+      const expanded = isSwipeExpanding(offset, sidebarWidth, velocity);
+      const distance = Math.abs((expanded ? sidebarWidth : 0) - offset);
 
       setExpanded(
         expanded,
