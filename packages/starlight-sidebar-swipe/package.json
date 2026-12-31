@@ -1,6 +1,6 @@
 {
   "name": "starlight-sidebar-swipe",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Starlight plugin to make the sidebar swipeable on mobile devices like Discord Mobile.",
   "keywords": [
     "starlight",
